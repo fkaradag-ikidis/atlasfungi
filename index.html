@@ -1,0 +1,1048 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnsan Patojeni Mantarlar: Bulaş Yolları, Hastalıklar ve Tedavi Rehberi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fungus-name { font-style: italic; }
+        .treatment-tag { 
+            display: inline-block; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            font-size: 0.75rem; 
+            font-weight: 600;
+            margin: 1px;
+        }
+        .amb { background: #dbeafe; color: #1e40af; }
+        .l-amb { background: #dbeafe; color: #1e40af; }
+        .flu { background: #dcfce7; color: #166534; }
+        .itr { background: #fef3c7; color: #92400e; }
+        .vor { background: #fce7f3; color: #9d174d; }
+        .pos { background: #f3e8ff; color: #6b21a8; }
+        .isa { background: #ccfbf1; color: #0f766e; }
+        .echi { background: #fee2e2; color: #991b1b; }
+        .terb { background: #e0f2fe; color: #075985; }
+        .gri { background: #f1f5f9; color: #475569; }
+        .fc { background: #ffedd5; color: #9a3412; }
+        
+        /* Custom Multi-select Dropdown Styles - DÜZELTİLMİŞ */
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+        .select-box {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            color: #1e293b; /* slate-800 - KOYU RENK */
+            font-weight: 500;
+        }
+        .select-box:hover {
+            border-color: #94a3b8;
+            background-color: #f8fafc;
+        }
+        .select-box.active {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .options-container {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100; /* z-index artırıldı */
+            display: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-top: 4px;
+        }
+        .options-container.show {
+            display: block;
+        }
+        .option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #1e293b; /* slate-800 - KOYU RENK */
+            background-color: white;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.15s;
+        }
+        .option:hover {
+            background-color: #eff6ff; /* blue-50 */
+            color: #1e40af; /* blue-800 */
+        }
+        .option input[type="checkbox"] {
+            width: 1.125rem;
+            height: 1.125rem;
+            cursor: pointer;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.25rem;
+            accent-color: #3b82f6;
+            flex-shrink: 0;
+        }
+        .option input[type="checkbox"]:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+        .option span {
+            color: #1e293b; /* KOYU RENK */
+            font-weight: 500;
+            flex: 1;
+        }
+        .selected-count {
+            background: #3b82f6;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            .page-break { page-break-inside: avoid; }
+            body { font-size: 10pt; }
+            .treatment-tag { border: 1px solid #ccc; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white sticky top-0 z-40 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight">İnsan Patojeni Mantarlar Rehberi</h1>
+                    <p class="text-slate-300 text-sm mt-1">Bulaş yolları, klinik tutulumlar ve antifungal tedavi protokolleri</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        Yazdır
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Multi-Select Filters -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Disease Filter -->
+                <div class="custom-select" id="diseaseFilter">
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Hastalığa Göre Filtrele</label>
+                    <div class="select-box" onclick="toggleDropdown('disease')">
+                        <span id="diseasePlaceholder" class="text-slate-700">Tüm Hastalıklar</span>
+                        <div class="flex items-center">
+                            <span id="diseaseCount" class="selected-count hidden">0</span>
+                            <svg class="w-4 h-4 text-slate-500 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="options-container" id="diseaseOptions">
+                        <div class="option"><input type="checkbox" value="aspergillosis" onchange="updateFilters()"><span>Aspergillozis</span></div>
+                        <div class="option"><input type="checkbox" value="candidiasis" onchange="updateFilters()"><span>Kandidiyazis</span></div>
+                        <div class="option"><input type="checkbox" value="cryptococcosis" onchange="updateFilters()"><span>Kriptokokozis</span></div>
+                        <div class="option"><input type="checkbox" value="histoplasmosis" onchange="updateFilters()"><span>Histoplazmozis</span></div>
+                        <div class="option"><input type="checkbox" value="blastomycosis" onchange="updateFilters()"><span>Blastomikozis</span></div>
+                        <div class="option"><input type="checkbox" value="coccidioidomycosis" onchange="updateFilters()"><span>Koksidiyoidomikozis</span></div>
+                        <div class="option"><input type="checkbox" value="paracoccidioidomycosis" onchange="updateFilters()"><span>Parakoksidiyoidomikozis</span></div>
+                        <div class="option"><input type="checkbox" value="mucormycosis" onchange="updateFilters()"><span>Mükormikozis</span></div>
+                        <div class="option"><input type="checkbox" value="dermatophytosis" onchange="updateFilters()"><span>Dermatofitozis (Tinea)</span></div>
+                        <div class="option"><input type="checkbox" value="sporotrichosis" onchange="updateFilters()"><span>Sporotrikozis</span></div>
+                        <div class="option"><input type="checkbox" value="chromoblastomycosis" onchange="updateFilters()"><span>Kromoblastomikozis</span></div>
+                        <div class="option"><input type="checkbox" value="mycetoma" onchange="updateFilters()"><span>Miketoma</span></div>
+                        <div class="option"><input type="checkbox" value="phaeohyphomycosis" onchange="updateFilters()"><span>Fayomikozis</span></div>
+                        <div class="option"><input type="checkbox" value="hyalohyphomycosis" onchange="updateFilters()"><span>Hiyalohifomikozis</span></div>
+                        <div class="option"><input type="checkbox" value="pneumocystosis" onchange="updateFilters()"><span>Pnömosistis</span></div>
+                        <div class="option"><input type="checkbox" value="talaromycosis" onchange="updateFilters()"><span>Talaromikozis</span></div>
+                        <div class="option"><input type="checkbox" value="fungemia" onchange="updateFilters()"><span>Fungemi</span></div>
+                        <div class="option"><input type="checkbox" value="meningitis" onchange="updateFilters()"><span>Menenjit</span></div>
+                        <div class="option"><input type="checkbox" value="keratitis" onchange="updateFilters()"><span>Keratit</span></div>
+                        <div class="option"><input type="checkbox" value="endocarditis" onchange="updateFilters()"><span>Endokardit</span></div>
+                    </div>
+                </div>
+
+                <!-- Transmission Filter -->
+                <div class="custom-select" id="transmissionFilter">
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Bulaş Yoluna Göre Filtrele</label>
+                    <div class="select-box" onclick="toggleDropdown('transmission')">
+                        <span id="transmissionPlaceholder" class="text-slate-700">Tüm Bulaş Yolları</span>
+                        <div class="flex items-center">
+                            <span id="transmissionCount" class="selected-count hidden">0</span>
+                            <svg class="w-4 h-4 text-slate-500 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="options-container" id="transmissionOptions">
+                        <div class="option"><input type="checkbox" value="inhalation" onchange="updateFilters()"><span>İnhalasyon (Solunum)</span></div>
+                        <div class="option"><input type="checkbox" value="contact" onchange="updateFilters()"><span>Direkt Kontakt</span></div>
+                        <div class="option"><input type="checkbox" value="percutaneous" onchange="updateFilters()"><span>Percutan (Deri delinmesi)</span></div>
+                        <div class="option"><input type="checkbox" value="endogenous" onchange="updateFilters()"><span>Endojen (Flora)</span></div>
+                        <div class="option"><input type="checkbox" value="zoonotic" onchange="updateFilters()"><span>Zoonotik (Hayvandan)</span></div>
+                        <div class="option"><input type="checkbox" value="nosocomial" onchange="updateFilters()"><span>Nosokomiyal (Hastane)</span></div>
+                        <div class="option"><input type="checkbox" value="trauma" onchange="updateFilters()"><span>Travma (Yara)</span></div>
+                        <div class="option"><input type="checkbox" value="ingestion" onchange="updateFilters()"><span>İngestiyon (Yutma)</span></div>
+                    </div>
+                </div>
+
+                <!-- Organ Filter -->
+                <div class="custom-select" id="organFilter">
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Organ Tutulumuna Göre Filtrele</label>
+                    <div class="select-box" onclick="toggleDropdown('organ')">
+                        <span id="organPlaceholder" class="text-slate-700">Tüm Organlar</span>
+                        <div class="flex items-center">
+                            <span id="organCount" class="selected-count hidden">0</span>
+                            <svg class="w-4 h-4 text-slate-500 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="options-container" id="organOptions">
+                        <div class="option"><input type="checkbox" value="lung" onchange="updateFilters()"><span>Akciğer / Solunum Sistemi</span></div>
+                        <div class="option"><input type="checkbox" value="cns" onchange="updateFilters()"><span>Santral Sinir Sistemi (Beyin)</span></div>
+                        <div class="option"><input type="checkbox" value="skin" onchange="updateFilters()"><span>Deri ve Mukoza</span></div>
+                        <div class="option"><input type="checkbox" value="eye" onchange="updateFilters()"><span>Göz (Kornea/Retina)</span></div>
+                        <div class="option"><input type="checkbox" value="sinus" onchange="updateFilters()"><span>Paranazal Sinüsler</span></div>
+                        <div class="option"><input type="checkbox" value="bone" onchange="updateFilters()"><span>Kemik ve Eklem</span></div>
+                        <div class="option"><input type="checkbox" value="heart" onchange="updateFilters()"><span>Kalp / Endokard</span></div>
+                        <div class="option"><input type="checkbox" value="liver" onchange="updateFilters()"><span>Karaciğer / Dalak</span></div>
+                        <div class="option"><input type="checkbox" value="kidney" onchange="updateFilters()"><span>Böbrek / Üriner Sistem</span></div>
+                        <div class="option"><input type="checkbox" value="gi" onchange="updateFilters()"><span>Gastrointestinal Sistem</span></div>
+                        <div class="option"><input type="checkbox" value="blood" onchange="updateFilters()"><span>Kan / Disseminasyon</span></div>
+                        <div class="option"><input type="checkbox" value="ear" onchange="updateFilters()"><span>Kulak (Otomikozis)</span></div>
+                        <div class="option"><input type="checkbox" value="nail" onchange="updateFilters()"><span>Tırnak (Onikomikoz)</span></div>
+                        <div class="option"><input type="checkbox" value="hair" onchange="updateFilters()"><span>Saç (Tinea Capitis)</span></div>
+                        <div class="option"><input type="checkbox" value="subcutaneous" onchange="updateFilters()"><span>Subkutan Doku</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Filters Display & Clear Button -->
+            <div class="mt-4 flex flex-wrap items-center gap-2" id="activeFilters">
+                <button onclick="clearAllFilters()" class="text-xs bg-red-500/20 hover:bg-red-500/30 text-red-200 px-3 py-1.5 rounded-full transition hidden font-medium flex items-center gap-1" id="clearFiltersBtn">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    Tüm Filtreleri Temizle
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Legend -->
+        <div class="bg-white rounded-lg shadow-sm p-4 mb-6 border border-slate-200 no-print">
+            <h3 class="text-sm font-semibold text-slate-700 mb-2">Tedavi Ajanları Kısaltmaları:</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+                <span class="treatment-tag l-amb">L-AmB: Liposomal Amfoterisin B</span>
+                <span class="treatment-tag amb">AmB: Amfoterisin B</span>
+                <span class="treatment-tag fc">5-FC: Flusitozin</span>
+                <span class="treatment-tag flu">FLU: Flukonazol</span>
+                <span class="treatment-tag itr">ITRA: İtrakonazol</span>
+                <span class="treatment-tag vor">VORI: Vorikonazol</span>
+                <span class="treatment-tag pos">POSA: Posakonazol</span>
+                <span class="treatment-tag isa">ISA: İzavuKonazol</span>
+                <span class="treatment-tag echi">ECHI: Ekinokandin</span>
+                <span class="treatment-tag terb">TERB: Terbinafin</span>
+                <span class="treatment-tag gri">GRI: Griseofulvin</span>
+            </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="mb-4 text-sm text-slate-600 font-medium flex items-center gap-2" id="resultsCount">
+            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-bold">45</span>
+            <span>mantar türü listeleniyor</span>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-white rounded-lg shadow overflow-hidden border border-slate-200">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700 uppercase text-xs font-bold sticky top-0 z-30">
+                        <tr>
+                            <th class="px-4 py-3 w-48">Mantar Türü</th>
+                            <th class="px-4 py-3 w-40">Bulaş Yolu</th>
+                            <th class="px-4 py-3">Hastalıklar / Tutulumlar</th>
+                            <th class="px-4 py-3 w-96">Tedavi Protokolü</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fungusTable" class="divide-y divide-slate-200">
+                        
+                        <!-- DIMORPHIC FUNGI -->
+                        <tr class="fungus-row bg-blue-50/30" 
+                            data-category="dimorphic" 
+                            data-diseases="histoplasmosis,fungemia" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,liver,blood,skin,cns">
+                            <td class="px-4 py-3 font-semibold fungus-name">Histoplasma capsulatum</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Histoplazmozis (akciğer, dissemine, hepatosplenik), AIDS'te yaygın</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">L-AmB (ağır)</span>
+                                <span class="treatment-tag itr">İtrakonazol (hafif/ort)</span>
+                                <span class="treatment-tag flu">Flukonazol (alternatif)</span>
+                                <div class="text-xs text-slate-500 mt-1">12 ay tedavi, serum düzeyi takibi</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dimorphic" 
+                            data-diseases="blastomycosis,skin,bone,cns" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,skin,bone,cns">
+                            <td class="px-4 py-3 font-semibold fungus-name">Blastomyces dermatitidis</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Blastomikoz (akciğer, cilt, kemik, CNS), verruköz lezyonlar</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">L-AmB (CNS/ağır)</span>
+                                <span class="treatment-tag itr">İtrakonazol (6-12 ay)</span>
+                                <span class="treatment-tag vor">Vorikonazol (CNS)</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-blue-50/30" 
+                            data-category="dimorphic" 
+                            data-diseases="coccidioidomycosis,meningitis,pneumonia" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,cns,skin,bone">
+                            <td class="px-4 py-3 font-semibold fungus-name">Coccidioides immitis/posadasii</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Koksidiyoidomikoz (Valley Fever), eritema nodozum, menenjit</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag flu">Flukonazol (menenjit)</span>
+                                <span class="treatment-tag itr">İtrakonazol (kemik)</span>
+                                <span class="treatment-tag l-amb">L-AmB (ağır dissemine)</span>
+                                <div class="text-xs text-slate-500 mt-1">Menenjite ömür boyu fluconazol</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dimorphic" 
+                            data-diseases="paracoccidioidomycosis,mucocutaneous" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,skin,mucosa,lymph">
+                            <td class="px-4 py-3 font-semibold fungus-name">Paracoccidioides brasiliensis</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Parakoksidiyoidomikoz (mukokutanöz, akciğer), "ağzındaki denizanası"</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag itr">İtrakonazol (6-12 ay)</span>
+                                <span class="treatment-tag l-amb">L-AmB (ağır)</span>
+                                <span class="treatment-tag flu">Flukonazol (alternatif)</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-blue-50/30" 
+                            data-category="dimorphic" 
+                            data-diseases="talaromycosis,penicilliosis,disseminated" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,skin,liver,blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Talaromyces marneffei</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Penisilliyozis (AIDS'te), umbilikal papül, hepatosplenomegali</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">L-AmB (2 hafta indüksiyon)</span>
+                                <span class="treatment-tag itr">İtrakonazol (10 hafta)</span>
+                                <div class="text-xs text-slate-500 mt-1">AmB superior to ITRA (NEJM 2017)</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dimorphic" 
+                            data-diseases="sporotrichosis,lymphocutaneous,pulmonary" 
+                            data-transmission="percutaneous,trauma" 
+                            data-organs="skin,lymph,lung,bone">
+                            <td class="px-4 py-3 font-semibold fungus-name">Sporothrix schenckii complex</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full font-medium">Deri inokülasyonu</span></td>
+                            <td class="px-4 py-3">Sporotrikoz (lenfokutanöz, pulmoner, dissemine), gül bahçesi hastalığı</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag itr">İtrakonazol (3-6 ay)</span>
+                                <span class="treatment-tag l-amb">L-AmB (ağır/dissemine)</span>
+                                <span class="treatment-tag terb">Terbinafin (alternatif)</span>
+                            </td>
+                        </tr>
+
+                        <!-- DERMATOPHYTES -->
+                        <tr class="fungus-row bg-green-50/30" 
+                            data-category="dermatophyte" 
+                            data-diseases="dermatophytosis,tinea,onychomycosis" 
+                            data-transmission="contact" 
+                            data-organs="skin,nail,hair">
+                            <td class="px-4 py-3 font-semibold fungus-name">Trichophyton rubrum</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">Kontakt</span></td>
+                            <td class="px-4 py-3">Tinea pedis, onikomikoz (en sık), tinea cruris, tinea corporis</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag terb">Terbinafin (6 hafta tırnak, 2-4 hafta cilt)</span>
+                                <span class="treatment-tag itr">İtrakonazol (pulse)</span>
+                                <span class="treatment-tag flu">Flukonazol (alternatif)</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dermatophyte" 
+                            data-diseases="dermatophytosis,tinea" 
+                            data-transmission="contact,zoonotic" 
+                            data-organs="skin,nail">
+                            <td class="px-4 py-3 font-semibold fungus-name">Trichophyton mentagrophytes</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full font-medium">Kontakt/Zoonotik</span></td>
+                            <td class="px-4 py-3">Tinea pedis (veziküler), tinea cruris, hayvandan bulaşan tinea</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag terb">Terbinafin</span>
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                                <span class="treatment-tag gri">Griseofulvin</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-green-50/30" 
+                            data-category="dermatophyte" 
+                            data-diseases="dermatophytosis,tinea-capitis,kerion" 
+                            data-transmission="contact" 
+                            data-organs="hair,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Trichophyton tonsurans</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">Antroponotik</span></td>
+                            <td class="px-4 py-3">Tinea capitis (en sık ABD'de), "black dot" tinea, kerion</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag gri">Griseofulvin (6-8 hafta)</span>
+                                <span class="treatment-tag terb">Terbinafin (4-6 hafta)</span>
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dermatophyte" 
+                            data-diseases="dermatophytosis,tinea-capitis,kerion" 
+                            data-transmission="zoonotic" 
+                            data-organs="hair,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Microsporum canis</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full font-medium">Zoonotik (kedi/köpek)</span></td>
+                            <td class="px-4 py-3">Tinea capitis (floresan), tinea corporis, kerion</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag gri">Griseofulvin (8 hafta)</span>
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                                <span class="treatment-tag terb">Terbinafin</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-green-50/30" 
+                            data-category="dermatophyte" 
+                            data-diseases="dermatophytosis,tinea" 
+                            data-transmission="contact" 
+                            data-organs="skin,nail">
+                            <td class="px-4 py-3 font-semibold fungus-name">Epidermophyton floccosum</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium">Antroponotik</span></td>
+                            <td class="px-4 py-3">Tinea pedis, tinea cruris, tinea corporis (saç tutmaz)</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag terb">Terbinafin</span>
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                                <span class="treatment-tag flu">Flukonazol</span>
+                            </td>
+                        </tr>
+
+                        <!-- YEASTS - CANDIDA -->
+                        <tr class="fungus-row bg-yellow-50/30" 
+                            data-category="yeast" 
+                            data-diseases="candidiasis,fungemia,endocarditis,endophthalmitis" 
+                            data-transmission="endogenous" 
+                            data-organs="blood,heart,eye,mucosa,gi,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Candida albicans</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full font-medium">Endojen/Flora</span></td>
+                            <td class="px-4 py-3">Orofarinksiyal kandidiyazis, invazif kandidiyazis, fungemi, endoftalmit</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag echi">Echinocandin (1. seçenek)</span>
+                                <span class="treatment-tag l-amb">L-AmB (alternatif)</span>
+                                <span class="treatment-tag flu">Flukonazol (step-down)</span>
+                                <div class="text-xs text-slate-500 mt-1">KVC çıkarılması önemli</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="yeast" 
+                            data-diseases="candidiasis,fungemia,urinary" 
+                            data-transmission="endogenous,nosocomial" 
+                            data-organs="blood,kidney,urinary">
+                            <td class="px-4 py-3 font-semibold fungus-name">Candida glabrata</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">Endojen/Nosokomiyal</span></td>
+                            <td class="px-4 py-3">Fungemi (2. sık), flukonazol direnci yaygın, üriner sistem enf.</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag echi">Echinocandin (1. seçenek)</span>
+                                <span class="treatment-tag l-amb">L-AmB (yüksek doz)</span>
+                                <span class="treatment-tag vor">Vorikonazol (step-down)</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-yellow-50/30" 
+                            data-category="yeast" 
+                            data-diseases="candidiasis,fungemia,neonatal" 
+                            data-transmission="nosocomial" 
+                            data-organs="blood,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Candida parapsilosis</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">Nosokomiyal/KVC</span></td>
+                            <td class="px-4 py-3">KVC infeksiyonları, neonatal sepsis, el yıkama kaynaklı</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag flu">Flukonazol (hassas)</span>
+                                <span class="treatment-tag echi">Echinocandin (direnç varsa)</span>
+                                <span class="treatment-tag l-amb">L-AmB</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="yeast" 
+                            data-diseases="candidiasis,fungemia,disseminated" 
+                            data-transmission="endogenous" 
+                            data-organs="blood,liver,kidney">
+                            <td class="px-4 py-3 font-semibold fungus-name">Candida tropicalis</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full font-medium">Endojen</span></td>
+                            <td class="px-4 py-3">Fungemi (hematolojik maligniteli hastalarda), dissemine</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag echi">Echinocandin</span>
+                                <span class="treatment-tag l-amb">L-AmB</span>
+                                <span class="treatment-tag flu">Flukonazol (hassas ise)</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-yellow-50/30" 
+                            data-category="yeast" 
+                            data-diseases="candidiasis,fungemia" 
+                            data-transmission="endogenous" 
+                            data-organs="blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Candida krusei</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full font-medium">Endojen</span></td>
+                            <td class="px-4 py-3">Fungemi, doğal flukonazol direnci</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag echi">Echinocandin</span>
+                                <span class="treatment-tag l-amb">L-AmB</span>
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <div class="text-xs text-red-600 mt-1 font-bold">Flukonazol dirençli</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="yeast" 
+                            data-diseases="candidiasis,fungemia,outbreak" 
+                            data-transmission="nosocomial" 
+                            data-organs="blood,skin,cns">
+                            <td class="px-4 py-3 font-semibold fungus-name">Candida auris</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">Nosokomiyal</span></td>
+                            <td class="px-4 py-3">Salgınlar, kolonizasyon, fungemi, çok dirençli</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag echi">Echinocandin (genellikle)</span>
+                                <span class="treatment-tag l-amb">L-AmB (kombinasyon)</span>
+                                <div class="text-xs text-red-600 mt-1 font-bold">Çok dirençli, izolasyon gerekli</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-yellow-50/30" 
+                            data-category="yeast" 
+                            data-diseases="cryptococcosis,meningitis,pneumonia" 
+                            data-transmission="inhalation" 
+                            data-organs="cns,lung,skin,blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Cryptococcus neoformans</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon (kuş gübresi)</span></td>
+                            <td class="px-4 py-3">Menenjit (AIDS'te), pnömoni, dissemine, kriptokokom</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">L-AmB + 5-FC (indüksiyon)</span>
+                                <span class="treatment-tag flu">Flukonazol (konsolidasyon)</span>
+                                <div class="text-xs text-slate-500 mt-1">AMBITION: Tek doz L-AmB + FLU + 5-FC</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="yeast" 
+                            data-diseases="cryptococcosis,meningitis,pneumonia" 
+                            data-transmission="inhalation" 
+                            data-organs="cns,lung,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Cryptococcus gattii</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon (ağaçlar)</span></td>
+                            <td class="px-4 py-3">Menenjit (immün kompetanlarda), pnömoni, kriptokokom</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">L-AmB + 5-FC</span>
+                                <span class="treatment-tag flu">Flukonazol</span>
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-yellow-50/30" 
+                            data-category="yeast" 
+                            data-diseases="pityriasis,folliculitis,fungemia" 
+                            data-transmission="endogenous" 
+                            data-organs="skin,blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Malassezia furfur</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full font-medium">Flora/Lipid</span></td>
+                            <td class="px-4 py-3">Pityriasis versicolor, folikülit, KVC fungemisi (lipidli infüzyonlarla)</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag itr">Topikal ketokonazol/selenyum</span>
+                                <span class="treatment-tag itr">İtrakonazol (oral)</span>
+                                <div class="text-xs text-slate-500 mt-1">KVC fungemisinde lipidli infüzyon durdurulmalı</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="yeast" 
+                            data-diseases="trichosporonosis,fungemia,skin" 
+                            data-transmission="endogenous,nosocomial" 
+                            data-organs="blood,skin,lung">
+                            <td class="px-4 py-3 font-semibold fungus-name">Trichosporon asahii</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">Endojen/Nosokomiyal</span></td>
+                            <td class="px-4 py-3">Dissemine trichosporonozis, fungemi, kutanöz lezyonlar</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                                <div class="text-xs text-red-600 mt-1">Echinocandin dirençli</div>
+                            </td>
+                        </tr>
+
+                        <!-- MOLDS - ASPERGILLUS -->
+                        <tr class="fungus-row bg-purple-50/30" 
+                            data-category="mold" 
+                            data-diseases="aspergillosis,abpa,aspergilloma,keratitis" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,sinus,eye,cns,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Aspergillus fumigatus</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">İnvazif aspergillozis, ABPA, aspergillom, keratit</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol (1. seçenek)</span>
+                                <span class="treatment-tag isa">İzavuKonazol</span>
+                                <span class="treatment-tag l-amb">L-AmB (alternatif)</span>
+                                <div class="text-xs text-slate-500 mt-1">CYP51A mutasyonu takibi</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="mold" 
+                            data-diseases="aspergillosis,sinusitis" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,sinus,eye">
+                            <td class="px-4 py-3 font-semibold fungus-name">Aspergillus flavus</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">İnvazif aspergillozis, aflatoksin üretimi, paranasal sinüzit</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag l-amb">L-AmB</span>
+                                <span class="treatment-tag isa">İzavuKonazol</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-purple-50/30" 
+                            data-category="mold" 
+                            data-diseases="aspergillosis" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,blood,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Aspergillus terreus</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">İnvazif aspergillozis (AmB direnci yaygın)</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                                <div class="text-xs text-red-600 mt-1">Amfoterisin B dirençli</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="mold" 
+                            data-diseases="otomycosis,pulmonary" 
+                            data-transmission="inhalation" 
+                            data-organs="ear,lung">
+                            <td class="px-4 py-3 font-semibold fungus-name">Aspergillus niger</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Otomikozis (kulak), pulmoner aspergillozis, okratoksin</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag l-amb">L-AmB</span>
+                                <span class="treatment-tag terb">Topikal asidik borik (otitis)</span>
+                            </td>
+                        </tr>
+
+                        <!-- MUCORALES -->
+                        <tr class="fungus-row bg-red-50/30" 
+                            data-category="mucorales" 
+                            data-diseases="mucormycosis,rhinocerebral,pulmonary" 
+                            data-transmission="inhalation,percutaneous" 
+                            data-organs="sinus,eye,cns,lung,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Rhizopus arrhizus (oryzae)</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon/Deri</span></td>
+                            <td class="px-4 py-3">Rinoorbital-serebral mükormikoz, pulmoner, dissemine (yüksek mortalite)</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">Yüksek doz L-AmB (5-10 mg/kg)</span>
+                                <span class="treatment-tag pos">Posakonazol (step-down)</span>
+                                <div class="text-xs text-slate-500 mt-1">Acil cerrahi debridman + metabolik kontrol</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="mucorales" 
+                            data-diseases="mucormycosis,disseminated,gi" 
+                            data-transmission="inhalation,ingestion" 
+                            data-organs="lung,gi,skin,blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Mucor circinelloides</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Dissemine mükormikoz, gastrointestinal mükormikoz</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">Yüksek doz L-AmB</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                                <span class="treatment-tag isa">İzavuKonazol</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-red-50/30" 
+                            data-category="mucorales" 
+                            data-diseases="mucormycosis,rhinocerebral" 
+                            data-transmission="inhalation" 
+                            data-organs="sinus,eye,cns,lung">
+                            <td class="px-4 py-3 font-semibold fungus-name">Lichtheimia corymbifera</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Rinoorbital mükormikoz, pulmoner</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">Yüksek doz L-AmB</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="mucorales" 
+                            data-diseases="mucormycosis,disseminated" 
+                            data-transmission="inhalation" 
+                            data-organs="lung,blood,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Cunninghamella bertholletiae</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Dissemine mükormikoz (en agresif), yüksek mortalite</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag l-amb">Yüksek doz L-AmB</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                                <div class="text-xs text-red-600 mt-1">Çok agresif</div>
+                            </td>
+                        </tr>
+
+                        <!-- OTHER MOLDS -->
+                        <tr class="fungus-row bg-orange-50/30" 
+                            data-category="mold" 
+                            data-diseases="hyalohyphomycosis,keratitis,onychomycosis,disseminated" 
+                            data-transmission="inhalation,percutaneous" 
+                            data-organs="eye,skin,lung,blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Fusarium solani complex</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon/Deri</span></td>
+                            <td class="px-4 py-3">Keratit (agresif), onikomikoz, dissemine fusaryozis</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                                <div class="text-xs text-slate-500 mt-1">Genellikle dirençli</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="mold" 
+                            data-diseases="mycetoma,pneumonia,cns" 
+                            data-transmission="inhalation,percutaneous" 
+                            data-organs="skin,lung,cns,bone">
+                            <td class="px-4 py-3 font-semibold fungus-name">Scedosporium apiospermum</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon/Deri</span></td>
+                            <td class="px-4 py-3">Myketoma (tahıl taneleri), akciğer, CNS enfeksiyonları</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                                <span class="treatment-tag terb">Terbinafin</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-orange-50/30" 
+                            data-category="mold" 
+                            data-diseases="hyalohyphomycosis,osteomyelitis,disseminated" 
+                            data-transmission="percutaneous,trauma" 
+                            data-organs="skin,bone,lung,blood">
+                            <td class="px-4 py-3 font-semibold fungus-name">Lomentospora prolificans</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full font-medium">Toprak/Deri</span></td>
+                            <td class="px-4 py-3">Dissemine enfeksiyonlar, osteomiyelit (çok dirençli)</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol + Terbinafin</span>
+                                <div class="text-xs text-red-600 mt-1">Çok dirençli, mortalite yüksek</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="mold" 
+                            data-diseases="keratitis,skin,onychomycosis" 
+                            data-transmission="percutaneous" 
+                            data-organs="eye,skin,nail">
+                            <td class="px-4 py-3 font-semibold fungus-name">Paecilomyces lilacinus</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full font-medium">Deri girişi</span></td>
+                            <td class="px-4 py-3">Keratit, deri enfeksiyonları, onikomikoz</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag pos">Posakonazol</span>
+                            </td>
+                        </tr>
+
+                        <!-- DEMATACEOUS FUNGI -->
+                        <tr class="fungus-row bg-stone-50/30" 
+                            data-category="dematiaceous" 
+                            data-diseases="phaeohyphomycosis,chromoblastomycosis" 
+                            data-transmission="percutaneous,trauma" 
+                            data-organs="skin,subcutaneous,lung,cns">
+                            <td class="px-4 py-3 font-semibold fungus-name">Exophiala dermatitidis</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full font-medium">Kontakt/Su</span></td>
+                            <td class="px-4 py-3">Fayomikozis (farenjit, pulmoner, dissemine), kromoblastomikozis</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag terb">Terbinafin</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dematiaceous" 
+                            data-diseases="chromoblastomycosis" 
+                            data-transmission="percutaneous,trauma" 
+                            data-organs="skin,subcutaneous">
+                            <td class="px-4 py-3 font-semibold fungus-name">Fonsecaea pedrosoi</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full font-medium">Deri travması</span></td>
+                            <td class="px-4 py-3">Kromoblastomikozis (verruköz plaklar, "demir yünü")</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag itr">İtrakonazol (6-12 ay)</span>
+                                <span class="treatment-tag terb">Terbinafin</span>
+                                <div class="text-xs text-slate-500 mt-1">Kriyoterapi + ITR kombinasyonu</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-stone-50/30" 
+                            data-category="dematiaceous" 
+                            data-diseases="phaeohyphomycosis,sinusitis,keratitis" 
+                            data-transmission="inhalation,percutaneous" 
+                            data-organs="sinus,skin,eye,lung">
+                            <td class="px-4 py-3 font-semibold fungus-name">Alternaria alternata</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon/Kontakt</span></td>
+                            <td class="px-4 py-3">Sinonazal alerjik fayomikozis, keratit, kutanöz enfeksiyonlar</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <div class="text-xs text-slate-500 mt-1">Cerrahi + antifungal</div>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row" 
+                            data-category="dematiaceous" 
+                            data-diseases="phaeohyphomycosis,sinusitis,keratitis" 
+                            data-transmission="inhalation,percutaneous" 
+                            data-organs="sinus,eye,skin">
+                            <td class="px-4 py-3 font-semibold fungus-name">Curvularia lunata</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon/Kontakt</span></td>
+                            <td class="px-4 py-3">Sinonazal enfeksiyonlar, keratit, endoftalmit</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag vor">Vorikonazol</span>
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                            </td>
+                        </tr>
+
+                        <!-- PNEUMOCYSTIS -->
+                        <tr class="fungus-row bg-indigo-50/30" 
+                            data-category="yeast" 
+                            data-diseases="pneumocystosis,pneumonia" 
+                            data-transmission="inhalation" 
+                            data-organs="lung">
+                            <td class="px-4 py-3 font-semibold fungus-name">Pneumocystis jirovecii</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-medium">İnhalasyon</span></td>
+                            <td class="px-4 py-3">Pnömosistis pnömonisi (PCP), AIDS'te en sık oportünistik enfeksiyon</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag flu">TMP-SMX (kotrimoksazol) 21 gün</span>
+                                <span class="treatment-tag l-amb">Pentamidin (alternatif)</span>
+                                <div class="text-xs text-slate-500 mt-1">Steroid (PaO2 <70 mmHg)</div>
+                            </td>
+                        </tr>
+
+                        <!-- OTHER SIGNIFICANT -->
+                        <tr class="fungus-row" 
+                            data-category="yeast" 
+                            data-diseases="geotrichosis,oral,skin" 
+                            data-transmission="endogenous" 
+                            data-organs="skin,mucosa,gi">
+                            <td class="px-4 py-3 font-semibold fungus-name">Geotrichum candidum</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full font-medium">Endojen</span></td>
+                            <td class="px-4 py-3">Oral geotrikozis, deri enfeksiyonları, nadiren dissemine</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag flu">Flukonazol</span>
+                                <span class="treatment-tag itr">İtrakonazol</span>
+                            </td>
+                        </tr>
+                        <tr class="fungus-row bg-gray-50/30" 
+                            data-category="yeast" 
+                            data-diseases="fungemia,endophthalmitis" 
+                            data-transmission="endogenous,ingestion" 
+                            data-organs="blood,eye">
+                            <td class="px-4 py-3 font-semibold fungus-name">Saccharomyces cerevisiae</td>
+                            <td class="px-4 py-3"><span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full font-medium">Probiyotik/Endojen</span></td>
+                            <td class="px-4 py-3">Fungemi (probiyotik kaynaklı), endoftalmit</td>
+                            <td class="px-4 py-3">
+                                <span class="treatment-tag flu">Flukonazol</span>
+                                <span class="treatment-tag l-amb">L-AmB (ağır)</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer Notes -->
+        <div class="mt-8 grid md:grid-cols-2 gap-6 text-sm text-slate-600 no-print">
+            <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200">
+                <h3 class="font-semibold text-slate-800 mb-2">Önemli Notlar</h3>
+                <ul class="list-disc list-inside space-y-1 text-xs">
+                    <li><strong>Amfoterisin B (AmB):</strong> Deoksikolat (konvansiyonel) veya liposomal (L-AmB) formları mevcuttur. Liposomal form daha az nefrotoksiktir.</li>
+                    <li><strong>Echinocandinler:</strong> Kaspofungin, Mikafungin, Anidulafungin. Candida'ya karşı fungisidal, Aspergillus'a karşı fungistatiktir.</li>
+                    <li><strong>Tedavi süreleri:</strong> Genellikle immün yetmezlik durumuna göre değişir. Neutropeni veya AIDS'te daha uzun tedavi gerekebilir.</li>
+                    <li><strong>Direnç:</strong> C. auris, C. glabrata (flukonazol), A. terreus (AmB), L. prolificans (çoklu direnç) dikkatli izlem gerektirir.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200">
+                <h3 class="font-semibold text-slate-800 mb-2">Kısaltmalar</h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div><strong>AmB:</strong> Amfoterisin B</div>
+                    <div><strong>L-AmB:</strong> Liposomal Amfoterisin B</div>
+                    <div><strong>5-FC:</strong> Flusitozin</div>
+                    <div><strong>FLU:</strong> Flukonazol</div>
+                    <div><strong>ITRA:</strong> İtrakonazol</div>
+                    <div><strong>VORI:</strong> Vorikonazol</div>
+                    <div><strong>POSA:</strong> Posakonazol</div>
+                    <div><strong>ISA:</strong> İzavuKonazol</div>
+                    <div><strong>CAS:</strong> Kaspofungin</div>
+                    <div><strong>MICA:</strong> Mikafungin</div>
+                    <div><strong>ANID:</strong> Anidulafungin</div>
+                    <div><strong>TERB:</strong> Terbinafin</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-xs text-slate-400 pb-8">
+            <p>Kaynak: IDSA 2024 Güncellemeleri, ESCMID-ECMM-ERS Kılavuzları, UpToDate 2025</p>
+            <p class="mt-1">Son güncelleme: 2026</p>
+        </div>
+    </main>
+
+    <script>
+        // Dropdown toggle functionality
+        function toggleDropdown(type) {
+            const container = document.getElementById(type + 'Options');
+            const box = container.previousElementSibling;
+            
+            // Close others
+            document.querySelectorAll('.options-container').forEach(el => {
+                if (el.id !== type + 'Options') {
+                    el.classList.remove('show');
+                    el.previousElementSibling.classList.remove('active');
+                }
+            });
+            
+            container.classList.toggle('show');
+            box.classList.toggle('active');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.custom-select')) {
+                document.querySelectorAll('.options-container').forEach(el => {
+                    el.classList.remove('show');
+                    el.previousElementSibling.classList.remove('active');
+                });
+            }
+        });
+
+        // Update filters
+        function updateFilters() {
+            const diseaseCheckboxes = document.querySelectorAll('#diseaseOptions input:checked');
+            const transmissionCheckboxes = document.querySelectorAll('#transmissionOptions input:checked');
+            const organCheckboxes = document.querySelectorAll('#organOptions input:checked');
+            
+            const selectedDiseases = Array.from(diseaseCheckboxes).map(cb => cb.value);
+            const selectedTransmissions = Array.from(transmissionCheckboxes).map(cb => cb.value);
+            const selectedOrgans = Array.from(organCheckboxes).map(cb => cb.value);
+            
+            // Update counts and placeholders
+            updateFilterDisplay('disease', selectedDiseases);
+            updateFilterDisplay('transmission', selectedTransmissions);
+            updateFilterDisplay('organ', selectedOrgans);
+            
+            // Filter rows
+            filterRows(selectedDiseases, selectedTransmissions, selectedOrgans);
+            
+            // Show/hide clear button
+            const clearBtn = document.getElementById('clearFiltersBtn');
+            const totalSelected = selectedDiseases.length + selectedTransmissions.length + selectedOrgans.length;
+            
+            if (totalSelected > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function updateFilterDisplay(type, selected) {
+            const count = document.getElementById(type + 'Count');
+            const placeholder = document.getElementById(type + 'Placeholder');
+            
+            if (selected.length > 0) {
+                count.textContent = selected.length;
+                count.classList.remove('hidden');
+                placeholder.textContent = selected.length === 1 ? '1 seçim yapıldı' : `${selected.length} seçim yapıldı`;
+                placeholder.classList.add('text-blue-600', 'font-medium');
+            } else {
+                count.classList.add('hidden');
+                const defaults = {
+                    'disease': 'Tüm Hastalıklar',
+                    'transmission': 'Tüm Bulaş Yolları',
+                    'organ': 'Tüm Organlar'
+                };
+                placeholder.textContent = defaults[type];
+                placeholder.classList.remove('text-blue-600', 'font-medium');
+            }
+        }
+
+        function filterRows(diseases, transmissions, organs) {
+            const rows = document.querySelectorAll('.fungus-row');
+            let visibleCount = 0;
+            
+            rows.forEach(row => {
+                const rowDiseases = row.dataset.diseases ? row.dataset.diseases.split(',') : [];
+                const rowTransmissions = row.dataset.transmission ? row.dataset.transmission.split(',') : [];
+                const rowOrgans = row.dataset.organs ? row.dataset.organs.split(',') : [];
+                
+                // Check if row matches all selected filters (AND logic)
+                const matchesDisease = diseases.length === 0 || diseases.some(d => rowDiseases.includes(d));
+                const matchesTransmission = transmissions.length === 0 || transmissions.some(t => rowTransmissions.includes(t));
+                const matchesOrgan = organs.length === 0 || organs.some(o => rowOrgans.includes(o));
+                
+                if (matchesDisease && matchesTransmission && matchesOrgan) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Update results count
+            const countBadge = document.querySelector('#resultsCount span:first-child');
+            const countText = document.querySelector('#resultsCount span:last-child');
+            countBadge.textContent = visibleCount;
+            countText.textContent = visibleCount === 1 ? 'mantar türü listeleniyor' : 'mantar türü listeleniyor';
+        }
+
+        function clearAllFilters() {
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            // Update displays
+            updateFilterDisplay('disease', []);
+            updateFilterDisplay('transmission', []);
+            updateFilterDisplay('organ', []);
+            
+            // Show all rows
+            document.querySelectorAll('.fungus-row').forEach(row => {
+                row.style.display = '';
+            });
+            
+            document.querySelector('#resultsCount span:first-child').textContent = '45';
+            document.getElementById('clearFiltersBtn').classList.add('hidden');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add keyboard navigation for accessibility
+            document.querySelectorAll('.select-box').forEach(box => {
+                box.setAttribute('tabindex', '0');
+                box.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
